@@ -1,17 +1,15 @@
-//import { randMand } from "./linux_gacha.js";
-//const data = await (await fetch("linux_commands.json")).json();
-//randMand(data);
 const IGNORED_FLAGS = ["-h", "--help", "-V", "--version"];
 const NON_POSITIONAL_ARG_PATTERN = /OPTION|COMMAND/i;
 const MAX_POSITIONAL_ARGS = 2;
 
+//QUESTION? | Whats the difference between "FALLBACK_VALUES" and the specified "FILE/PATH/SRC"s? They seem to be interchangeable 
 const FALLBACK_VALUES = ["file.txt", "hi.py"];
 
 const VALUES_BY_PLACEHOLDER = [
-{ matches: /FILE|PATH|SRC/i,           values: ["homework.txt", "app.log", "/etc/pam.d/common-auth", "plans.txt", "latest.log", "fix.patch", "nuclear_launch_codes.txt", "passwords.txt", "start_server.sh", "badlittlekiddo.txt", "divine-intellect.HC"] },
+{ matches: /FILE|PATH|SRC/i,           values: ["homework.txt", "minecraft.exe", "/etc/pam.d/common-auth", "plans.txt", "latest.log", "fix.patch", "nuclear_launch_codes.txt", "passwords.txt", "start_server.sh", "badlittlekiddo.txt", "divine-intellect.HC", "main.cpp", "sodium.jar"] },
 { matches: /DIR|DEST/i,                values: ["/etc/shadow", "~/homework", "./src", "./", "~./config", "/home/projects/tuxtype"] },
 { matches: /PATTERN|STRING|TEXT/i,     values: ["error", "TODO:", "main", "swap"] },
-{ matches: /URL/i,                     values: ["http://flesh.com", "https://crazyshit.com", "https://google.com", "https://hipaa.gov"] },
+{ matches: /URL/i,                     values: ["http://flesh.com", "https://crazyshit.com", "https://google.com", "https://hipaa.gov", "https://aur.archlinux.org"] },
 { matches: /HOST|ADDR/i,               values: ["localhost", "192.168.1.10"] },
 { matches: /USER|OWNER/i,              values: ["root", "somsnosar", "snoop", "linus"] },
 { matches: /NUM|SIZE|COUNT|LINES/i,    values: ["1", "5", "10", "314", "69", "21", "420"] },

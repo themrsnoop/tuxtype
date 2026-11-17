@@ -68,3 +68,11 @@ function calculateInertia()
 
 //called by the master tick function in tick.js now.
 export function caretTick() { calculateInertia(); }
+
+
+// removes blinking on typing start
+export function initializeCaret()
+{
+    caret.className = "";
+    caret_ghost.className = "";
+}

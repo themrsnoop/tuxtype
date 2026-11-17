@@ -1,10 +1,12 @@
-import { caretTick } from './caret.js';
-import { lerpColor } from './math.js';
-import { getTimer } from './characters.js';
+import { caretTick } from '../misc/caret.js';
+import { lerpColor } from '../libs/math.js';
 
 const wpmText = document.getElementById("wpm");
 const cmdText = document.getElementById("cmds")
 const cpmText = document.getElementById("cpm")
+
+let timerStarted = false;
+export function updateTimerBool(b) { timerStarted = b; }
 
 
 
@@ -28,7 +30,7 @@ let dTime;
 let startTime
 
 //important inialization, called by character.js
-export function start()
+export function tickStart()
 {
   startTime = performance.now();
 }
@@ -40,7 +42,7 @@ function tick()
     //deltatime is in ms (integer)
     dTime = now - lastFrameTime;
     lastFrameTime = now;
-    if (getTimer!=true) {
+    if (timerStarted) {
         updateWPM(now);
         updateCPM(now);
         updateCMDS();

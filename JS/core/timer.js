@@ -1,5 +1,4 @@
-import { resetTimer } from './characters.js';
-import { updateWPMLog } from './tick.js';
+import { updateWPMLog, updateTimerBool } from './tick.js';
 import { buildEndgame } from './endgame.js';
 const completionContainer = document.getElementById("completionContainer");
 
@@ -22,7 +21,8 @@ function Timer(iTime)
     if (currentMiliseconds <= 0 && !completedGame)
     {
         completedGame = true;
-        resetTimer();
+        //just stops the timer
+        updateTimerBool(false);
         //stops logging WPM
         updateWPMLog(true);
         buildEndgame(maxTime);
@@ -45,8 +45,6 @@ function Timer(iTime)
     clock.innerHTML = `${userFriendlySeconds}:${userFriendlyMS}`;
     requestAnimationFrame(Timer);
 }
-
-
 
 //time options are all defined here. make sure to manually sync up the html as well.
 function returnTime(i)
@@ -121,6 +119,8 @@ function shiftWheel(dir) {
 //called by characters.js for initialization.
 export function BeginTimer()
 {
+  updateTimerBool(true); 
+
   maxTime = returnTime(4 - currentItem);
   currentMiliseconds = maxTime * 1000;
   Timer(performance.now());
@@ -137,6 +137,9 @@ export function BeginTimer()
     stat.classList.add("fadeInClock");
   }
 }
+
+
+//<-- TODO: move ts to input.js for cleaner code or wtv --> //
 
 //wheel input
 const timerWheel = document.getElementById("timeOptionsContainer");

@@ -1,9 +1,12 @@
-import { randMand } from './linux_gacha.js';
-import { update_meaning } from './linux_meaning.js';
-import { updateCaretPosition } from './caret.js';
-import { BeginTimer } from './timer.js';
-import { logCharacter, logCMDS, unLogCharacter, updateWPMLog, start } from './tick.js';
-import { get_current_data, update_data } from "./distro_selector.js";
+import { randMand } from '../data/linux_gacha.js';
+import { update_meaning } from '../data/linux_meaning.js';
+import { updateCaretPosition } from '../misc/caret.js';
+
+import { logCharacter, logCMDS, unLogCharacter } from './tick.js';
+import { get_current_data, update_data } from "../misc/distro_selector.js";
+import { renderNextLine } from "../misc/newline.js";
+
+import * as std from '../libs/iostream.js'; //should auto import every function like "std.isValidIndex"
 
 let keyContainer;
 
@@ -51,7 +54,7 @@ function updateSpanClass(span, classString)
 
 function updateCharacterState(index, enumString)
 {
-    if (!isValidIndex(characters, index)) return;
+    if (!std.isValidIndex(characters, index)) return;
 
     switch (enumString.toLowerCase()) {
         case "pending":
@@ -68,18 +71,33 @@ function updateCharacterState(index, enumString)
     }
 }
 
-function isValidIndex(array, i) { return (i >= 0 && i < array.length); }
+
+function correctCharacterCount()
+{
+    let n = 0;
+    characters.forEach(c => {
+        if (c.state == char_state.Correct) n += 1;
+    });
+    return n;
+}
 
 // permanent function that randomly fills the character array on page reload.
 function generateText()
 {
-    let string_text = randMand(get_current_data()); // returns string
+    const nextPromptP = document.getElementById("nextPrompt");
+    nextPromptP.style.opacity = 0; //resets`
+    let promptText;
+
+    if (nextPromptP.innerHTML == "") promptText = randMand(get_current_data());
+    else promptText = nextPromptP.innerHTML;
+
+    nextPromptP.innerHTML = randMand(get_current_data()); // returns string
     characters.length = 0;
-    for (const letter of string_text) {
+    for (const letter of promptText) {
         updateCharacterArray(letter);
     }
     // adds a space per word
-    update_meaning(string_text)
+    update_meaning(promptText)
     updateCharacterArray(" ");
     renderContainer();
 }
@@ -97,82 +115,33 @@ function renderContainer()
     });
 }
 
-// INPUT
 let currentCharacterIndex = 0;
-
 let currentCharacter;
+function updateCharacterIndex(modifier) { currentCharacterIndex = Math.max((currentCharacterIndex + modifier), 0); }
 
-function updateCharacterIndex(modifier)
+//just  if (keyname == "ArrowLeft" || keyname == "Backspace") | called in input.js
+export function NegativeInput()
 {
-    // sets index no less than 0;
-    currentCharacterIndex = Math.max((currentCharacterIndex + modifier), 0);
-}
-
-function new_line(){
-    generateText();
-    updateCharacterIndex(-Number.MAX_SAFE_INTEGER);
+    updateCharacterIndex(-1);
+    if (characters[currentCharacterIndex].state === 'correct') {
+        unLogCharacter();
+    }
+    currentCharacter = keyContainer.children[currentCharacterIndex];
+    updateSpanClass(currentCharacter, "pending");
+    updateCharacterState(currentCharacterIndex, "pending");
     updateCaretPosition(currentCharacterIndex);
-    logCMDS();
+    renderNextLine(characters, currentCharacterIndex);
 }
 
-// there is only one bool and its stored here. therefore, it must also be set here by timer.js
-let runningTimer = false;
-export function resetTimer() { runningTimer = false };
-export function getTimer() { return runningTimer; };
-
-function initialize()
+export function PositiveInput(currentKey)
 {
-    BeginTimer();
-    runningTimer = true;
-
-    // removes blinking on typing start
-    const caret = document.getElementById("caret");
-    const caret_ghost = document.getElementById("caret_ghost");
-    caret.className = "";
-    caret_ghost.className = "";
-
-    start(); //tick start.
-    //begins logging WPM
-    updateWPMLog(false);
-}
-
-let currentKey = "";
-
-function keyInput(event)
-{
-    // basically a general do once check now
-    if (!runningTimer) initialize();
-
-    const keyname = event.key;
-    currentKey = keyname;
-
-    if (keyname == "ArrowLeft" || keyname == "Backspace")
-    {
-        updateCharacterIndex(-1);
-        if (characters[currentCharacterIndex].state === 'correct') {
-            unLogCharacter();
-        }
-        currentCharacter = keyContainer.children[currentCharacterIndex];
-        updateSpanClass(currentCharacter, "pending");
-        updateCharacterState(currentCharacterIndex, "pending");
-        updateCaretPosition(currentCharacterIndex);
-        return;
-    }
-    else if (keyname == "Enter"){
-        //if (characters[currentCharacterIndex]!=characters.length-1) return;
-        new_line()
-        return
-    }
-
     //terry davis move
-    if (keyname.length !== 1) return;
-    if (!isValidIndex(characters, currentCharacterIndex)) return;
+    if (currentKey.length !== 1 || !std.isValidIndex(characters, currentCharacterIndex)) return;
 
     currentCharacter = keyContainer.children[currentCharacterIndex];
-
     let correctCharacter = characters[currentCharacterIndex].char;
 
-    if (correctCharacter == keyname)
+    if (correctCharacter == currentKey)
     {
         updateSpanClass(currentCharacter, "correct");
         updateCharacterState(currentCharacterIndex, "correct");
@@ -184,21 +153,23 @@ function keyInput(event)
         updateCharacterState(currentCharacterIndex, "incorrect");
     }
 
+    renderNextLine(characters, currentCharacterIndex);
     updateCharacterIndex(1);
     updateCaretPosition(currentCharacterIndex);
 }
 
+export function new_line(){
+    generateText();
+    updateCharacterIndex(-Number.MAX_SAFE_INTEGER);
+    updateCaretPosition(currentCharacterIndex);
+    logCMDS();
+}
 
 export function load()
 {
     generateText();
     updateCaretPosition(currentCharacterIndex); // place caret on the first character
     update_data();
-
-    window.addEventListener("keydown", keyInput);
-    window.addEventListener("keyup", function(){
-        //updateCaretPosition(currentCharacterIndex);
-    });
 }
 
 load();

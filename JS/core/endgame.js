@@ -1,5 +1,5 @@
-import { lerpColor } from './math.js';
-import { lerp, findArrayAverage} from './math.js';
+import { lerpColor } from '../libs/math.js';
+import { lerp, findArrayAverage} from '../libs/math.js';
 import { retrieveWPMOverTime, retrieveCMDS } from './tick.js';
 
 //initalizes canvas and resolution
@@ -74,7 +74,6 @@ function RenderGraph(totalTime)
 
 function renderAxisss()
 {
-
     const axisCount = 4;
     let spacing = Y / axisCount;
 
@@ -98,21 +97,6 @@ function renderAxisss()
         //text
     }
 }
-
-
-//lame basic line graph
-function renderLine()
-{
-    ctx.beginPath();
-    ctx.strokeStyle = "rgba(255, 235, 56, 0.75)";
-    ctx.lineWidth = 2;
-    for (let x = 0; x < X; x++)
-    {
-        ctx.lineTo(x * xPadding, Y - (WPMs[x] * yPadding));
-    }
-    ctx.stroke();
-}
-
 
 export function buildEndgame(totalTime)
 {

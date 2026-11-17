@@ -39,7 +39,7 @@ button
 
 
 
-.TypeContainer
+#TypeContainer
 {
     position: absolute;
     top: 50%;
@@ -47,6 +47,10 @@ button
     transform: translate(-50%, -50%);
     width: 80vw;
     height: 30vh;
+    border: 1px rgba(255, 255, 255, 0.125) solid;
+    box-shadow: #090909 10px 10px 3px;
+    transform-style: preserve-3d;
+    padding: 2ch;
 }
 
 .TextBox
@@ -92,7 +96,7 @@ button
     margin: 0;
 }
 
-#letterContainer
+#letterContainer, #nextPromptContainer
 {
     padding: 0;
     margin: 0;
@@ -102,7 +106,15 @@ button
     text-indent: 13ch;
 }
 
-.immovableForce { color: white; }
+#nextPromptContainer { top: 0ch; }
+#nextPrompt
+{
+    opacity: 0; 
+    transform: translate(0, 10ch);
+    transition: transform 0.1s ease-out;
+}
+
+#immovableForce { color: white; }
 
 
 #ExtrasContainer
@@ -118,10 +130,17 @@ button
 }
 
 /* ensures every div BUT the wheel starts hidden */
-#ExtrasContainer > div:not(#timeOptionsContainer)
+#ExtrasContainer > div:not(#initialOptions)
 {
     opacity: 0;
     pointer-events: none;
+}
+
+#initialOptions
+{
+    width: fit-content;
+    padding: 0;
+    margin: 0;
 }
 
 #timeOptionsContainer
@@ -143,6 +162,7 @@ button
     mask-image: linear-gradient(to bottom, transparent 2%, black);
     overflow-y: scroll;
 }
+
 
 #Clock
 {
@@ -191,6 +211,15 @@ button
 {
     from { opacity: 0; }
     to { opacity: 1; }
+}
+
+
+#3Dtoggle
+{
+    height: 100%;
+    width: 2ch;
+    border: 1px white solid;
+    background-color: red;
 }
 
 #caret, #caret_ghost

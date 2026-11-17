@@ -48,14 +48,17 @@
     <div id="caret" class="blink"></div>.
     <div id="caret_ghost" class="blink"></div>
 
-    <div class="TypeContainer">
+    <div id="TypeContainer">
         <div id="ExtrasContainer">
-            <div id="timeOptionsContainer">
-                <button data-btn-item=4><p>5:00</p></button>
-                <button data-btn-item=3><p>15:00</p></button>
-                <button data-btn-item=2><p>30:00</p></button>
-                <button data-btn-item=1><p>45:00</p></button>
-                <button data-btn-item=0><p>60:00</p></button>
+            <div id="initialOptions">
+                <div id="timeOptionsContainer">
+                    <button data-btn-item=4><p>5:00</p></button>
+                    <button data-btn-item=3><p>15:00</p></button>
+                    <button data-btn-item=2><p>30:00</p></button>
+                    <button data-btn-item=1><p>45:00</p></button>
+                    <button data-btn-item=0><p>60:00</p></button>
+                </div>
+                <button id="3Dtoggle"><p>3D</p></button>
             </div>
             <div><p id="Clock">00:00</p></div>
             <div><p id="cmds">cmds: 0 </p></div>
@@ -64,17 +67,19 @@
         </div>
         <div class="WordContainer">
             <!--just a normal span-->
-            <span class="immovableForce">tux@linux:~$</span>
+            <span id="immovableForce">tux@linux:~$</span>
             <div id="letterContainer"></div>
+            <div id="nextPromptContainer"><p id="nextPrompt"></p></div>
         </div>
         <div class = "MeaningContainer">
             <div class = "Meaning"><p id="Meaning">placeholder</p>
         </div>
     </div>
 
-    <script type = "module" src="JS/timer.js"></script>
-    <script type="module" src="JS/tick.js"></script>
-    <script type = "module" src="JS/characters.js"></script>
-    <script type="module" src="JS/endgame.js"></script>
+    <script type = "module" src="JS/core/timer.js"></script>
+    <script type="module" src="JS/core/tick.js"></script>
+    <script type = "module" src="JS/core/characters.js"></script>
+    <script type="module" src="JS/core/endgame.js"></script>
+    <script type="module" src="JS/core/input.js"></script>
 </body>
 </html>

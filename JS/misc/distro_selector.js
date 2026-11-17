@@ -1,4 +1,4 @@
-import { load } from "./characters.js";
+import { load } from "../core/characters.js";
 
 const arch_data = await (await fetch("JSON/linux_commands_arch.json")).json();
 const debian_data = await (await fetch("JSON/linux_commands_debian.json")).json();
@@ -8,6 +8,19 @@ const fedora_data = await (await fetch("JSON/linux_commands_fedora.json")).json(
 const kernel_data = await (await fetch("JSON/linux_commands_kernel.json")).json();
 
 let current_data = kernel_data
+
+const userID = document.getElementById("immovableForce");
+
+function updateUserID()
+{
+    
+}
+
+function newUserID(os)
+{
+    //tux@linux:~$
+
+}
 
 export function get_current_data(){
     return current_data

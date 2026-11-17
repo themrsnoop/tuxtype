@@ -1,4 +1,4 @@
-import { get_current_data } from "./distro_selector.js";
+import { get_current_data } from "../misc/distro_selector.js";
 
 function find_node(data, name) {
   return data.commands[name] ?? data.builtins[name];

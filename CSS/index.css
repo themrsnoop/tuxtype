@@ -47,10 +47,11 @@ button
     transform: translate(-50%, -50%);
     width: 80vw;
     height: 30vh;
-    border: 1px rgba(255, 255, 255, 0.125) solid;
+    border: 1px rgba(255, 255, 255, 0.0) solid;
     box-shadow: #090909 10px 10px 3px;
     transform-style: preserve-3d;
     padding: 2ch;
+    transition: 0.125s transform ease-out;
 }
 
 .TextBox
@@ -138,7 +139,9 @@ button
 
 #initialOptions
 {
-    width: fit-content;
+    position: relative;
+    width: 10ch;
+    height: 3ch;
     padding: 0;
     margin: 0;
 }
@@ -214,12 +217,22 @@ button
 }
 
 
-#3Dtoggle
+#toggle3D
 {
+    height: 5ch;
+    width: 5ch;
+    padding: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+#toggle3D img
+{
+    width: 100%;
     height: 100%;
-    width: 2ch;
-    border: 1px white solid;
-    background-color: red;
+    object-fit: cover;
+    display: block;
 }
 
 #caret, #caret_ghost

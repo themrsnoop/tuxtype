@@ -1,12 +1,9 @@
-import { randMand } from '../data/linux_gacha.js';
-import { update_meaning } from '../data/linux_meaning.js';
-import { updateCaretPosition } from '../misc/caret.js';
-
-import { logCharacter, logCMDS, unLogCharacter } from './tick.js';
-import { get_current_data, update_data } from "../misc/distro_selector.js";
-import { renderNextLine } from "../misc/newline.js";
-
-import * as std from '../libs/iostream.js'; //should auto import every function like "std.isValidIndex"
+import { randMand } from './linux_gacha.js';
+import { update_meaning } from './linux_meaning.js';
+import { updateCaretPosition } from './caret.js';
+import { BeginTimer } from './timer.js';
+import { logCharacter, logCMDS, unLogCharacter, updateWPMLog, start } from './tick.js';
+import { get_current_data, update_data } from "./distro_selector.js";
 
 let keyContainer;
 
@@ -37,8 +34,26 @@ const current_char_array = {
 }
 
 export const characters = current_char_array.charray;
-
 // random helpers
+
+function checkIfDone() {
+    for(const letter of current_char_array.charray){
+        if(letter.state==char_state.Pending){
+            return false;
+        }
+    }
+    return true;
+}
+
+function checkIfEmpty() {
+    for(const letter of current_char_array.charray){
+        if(letter.state!=char_state.Pending){
+            return false;
+        }
+    }
+    return true;
+}
+
 function updateCharacterArray(c) {
     const newCharacterObject = { char: c, real: null, state: char_state.Pending };
     characters.push(newCharacterObject);
@@ -81,7 +96,7 @@ function correctCharacterCount()
     return n;
 }
 
-// permanent function that randomly fills the character array on page reload.
+// *permanent function that randomly fills the character array on page reload.
 function generateText()
 {
     const nextPromptP = document.getElementById("nextPrompt");
@@ -97,7 +112,7 @@ function generateText()
         updateCharacterArray(letter);
     }
     // adds a space per word
-    update_meaning(promptText)
+    update_meaning(string_text)
     updateCharacterArray(" ");
     renderContainer();
 }
@@ -119,22 +134,55 @@ let currentCharacterIndex = 0;
 let currentCharacter;
 function updateCharacterIndex(modifier) { currentCharacterIndex = Math.max((currentCharacterIndex + modifier), 0); }
 
-//just  if (keyname == "ArrowLeft" || keyname == "Backspace") | called in input.js
-export function NegativeInput()
+// there is only one bool and its stored here. therefore, it must also be set here by timer.js
+let runningTimer = false;
+export function resetTimer() { runningTimer = false };
+export function getTimer() { return runningTimer; };
+
+function initialize()
 {
-    updateCharacterIndex(-1);
-    if (characters[currentCharacterIndex].state === 'correct') {
-        unLogCharacter();
-    }
-    currentCharacter = keyContainer.children[currentCharacterIndex];
-    updateSpanClass(currentCharacter, "pending");
-    updateCharacterState(currentCharacterIndex, "pending");
-    updateCaretPosition(currentCharacterIndex);
-    renderNextLine(characters, currentCharacterIndex);
+    BeginTimer();
+    runningTimer = true;
+
+    // removes blinking on typing start
+    const caret = document.getElementById("caret");
+    const caret_ghost = document.getElementById("caret_ghost");
+    caret.className = "";
+    caret_ghost.className = "";
+
+    start(); //tick start.
+    //begins logging WPM
+    updateWPMLog(false);
 }
 
-export function PositiveInput(currentKey)
+let currentKey = "";
+
+function keyInput(event)
 {
+    // basically a general do once check now
+    if (!runningTimer) initialize();
+
+    const keyname = event.key;
+    currentKey = keyname;
+
+    if (keyname == "ArrowLeft" || keyname == "Backspace")
+    {
+        updateCharacterIndex(-1);
+        if (characters[currentCharacterIndex].state === 'correct') {
+            unLogCharacter();
+        }
+        currentCharacter = keyContainer.children[currentCharacterIndex];
+        updateSpanClass(currentCharacter, "pending");
+        updateCharacterState(currentCharacterIndex, "pending");
+        updateCaretPosition(currentCharacterIndex);
+        return;
+    }
+    else if (keyname == "Enter"){
+        //if (characters[currentCharacterIndex]!=characters.length-1) return;
+        new_line()
+        return
+    }
+
     //terry davis move
     if (currentKey.length !== 1 || !std.isValidIndex(characters, currentCharacterIndex)) return;
 

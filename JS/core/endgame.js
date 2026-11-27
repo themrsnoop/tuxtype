@@ -7,6 +7,15 @@ const canvas = document.getElementById("graph");
 const ctx = canvas.getContext("2d");
 const X = canvas.getBoundingClientRect().width;
 const Y = canvas.getBoundingClientRect().height;
+
+let range = 120;
+
+//accounting for differing device pixel ratioossss
+const dpr = window.devicePixelRatio || 1;
+canvas.width = Math.round(X * dpr);
+canvas.height = Math.round(Y * dpr);
+ctx.scale(dpr, dpr);
+
 canvas.width = Math.round(X);
 canvas.height = Math.round(Y);
 
@@ -51,7 +60,7 @@ function renderXAxisIntervals(totalT)
 const padding = 5;
 
 //sets the max Y of the graph to either 150 or the highest WPM scored.
-const range = Math.max(120, highestWPM() + padding);
+
 function RenderGraph(totalTime)
 {
     const xPadding = X / padding;
@@ -67,7 +76,7 @@ function RenderGraph(totalTime)
         for (let y = 0; y < columnY; y++)
         {
             ctx.fillStyle = lerpColor(245, 162, 100, 170, 255, 100, (y / range));
-            ctx.fillRect(x * padding, Y - (y * yPadding), 2, 2);
+            ctx.fillRect(Math.round(x * padding), Math.round(Y - (y * yPadding)), 2, 2); //integer pixels innit mate
         }
     }
 }
@@ -90,16 +99,18 @@ function renderAxisss()
 
         //text
         ctx.font = "16px monospace";
-        ctx.fillStyle = "rgb(128, 128, 128)";
+        ctx.fillStyle = "rgb(255, 255, 255)";
 
         const textTranslation = 12;
-        ctx.fillText(`${Math.abs((range / axisCount) * (y - axisCount))}wpm`, textTranslation, (y * spacing) - textTranslation);
+        ctx.fillText(`${Math.abs((range / axisCount) * (y - axisCount))}`, textTranslation, (y * spacing) - textTranslation);
         //text
     }
 }
 
 export function buildEndgame(totalTime)
 {
+    range = Math.max(120, highestWPM() + padding);
+    
     //retrieves from tick
     WPMs = retrieveWPMOverTime();
     RenderGraph(totalTime);

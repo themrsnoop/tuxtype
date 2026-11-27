@@ -58,7 +58,6 @@ function getCPM(cur)
 {
     let elapsedTime = cur - startTime;
     let cpm = char_log / (elapsedTime / 60000);
-    console.log(startTime);
     return cpm
 }
 
@@ -93,6 +92,7 @@ function updateCPM(cur){
 function updateCMDS(){
     cmdText.innerHTML = `cmds: ${cmds}`; //pulled from newline in characters
 }
+
 
 export function updateWPMLog(stopTimer)
 {

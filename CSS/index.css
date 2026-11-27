@@ -269,3 +269,17 @@ button
     50% { opacity: 0; }
     100% { opacity: 1; }
 }
+
+
+.beggar
+{
+  position: fixed;
+  bottom: 0%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.beggar a 
+{
+  color: rgb(255, 235, 56);
+}

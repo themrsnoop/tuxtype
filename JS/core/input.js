@@ -69,3 +69,4 @@ window.addEventListener("mousemove", UpdateContainer3D);
 
 const toggle3DButton = document.getElementById("toggle3D");
 toggle3DButton.addEventListener("click", Toggle3DInput);
+

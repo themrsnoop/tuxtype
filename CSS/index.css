@@ -48,7 +48,6 @@ button
     width: 80vw;
     height: 30vh;
     border: 1px rgba(255, 255, 255, 0.0) solid;
-    box-shadow: #090909 10px 10px 3px;
     transform-style: preserve-3d;
     padding: 2ch;
     transition: 0.125s transform ease-out;

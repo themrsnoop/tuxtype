@@ -29,8 +29,10 @@ function UpdateContainer3D()
     caret.style.transform = `translate(0, 0.5ch) rotateY(${(relX) * strength * bNum}deg) rotateX(${(-relY) * strength * bNum}deg)`;
 }
 
-function Toggle3DInput()
+function Toggle3DInput(event)
 {
+    //disable keyboard input after clicking the button 
+    event.currentTarget.blur();
     console.log("click")
     b3DEnabled = !b3DEnabled;
     const ButtonImg = document.getElementById("toggle3D_img");
@@ -44,7 +46,10 @@ let gameStarted = false;
 function KeyInput(event)
 {
     const keyname = event.key;
-    if (!gameStarted) StartGame();
+    if (!gameStarted){
+      StartGame();
+      gameStarted = true;
+  }
 
     if (keyname == "ArrowLeft" || keyname == "Backspace") {
         NegativeInput();
@@ -54,7 +59,8 @@ function KeyInput(event)
         new_line();
         return;
     }
-
+    
+    //adds a letter in every other case
     PositiveInput(keyname);
 }
 

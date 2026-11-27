@@ -58,6 +58,7 @@ function getCPM(cur)
 {
     let elapsedTime = cur - startTime;
     let cpm = char_log / (elapsedTime / 60000);
+    console.log(startTime);
     return cpm
 }
 

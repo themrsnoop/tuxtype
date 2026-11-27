@@ -127,6 +127,8 @@ button
     display: flex;
     font-size: 2.5ch;
 
+    justify-content: center;
+    align-items: center;
     gap: 2ch;
 }
 

@@ -44,6 +44,7 @@ function assign_listeners(){
     let buttons = navbar.querySelectorAll("button")
     for (let button of buttons) {
         button.addEventListener("click", function(){
+            button.blur(); //disables keyboard input
             let cur = document.getElementById("selectedDistro")
             let divvington = document.createElement("div")
             divvington.id = cur.id

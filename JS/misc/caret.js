@@ -38,6 +38,9 @@ function setCaretPos()
 {
     if (!caret || !keyContainer || keyContainer.children.length === 0) return;
 
+    //in theory stops the caret from being visible before its properly positioned.
+    caret.style.visibility = "visible";
+
     const raw_position = returnTargetCaretPosition();
     if (!raw_position) return;
 
@@ -102,5 +105,5 @@ export function caretTick() { calculateInertia(); }
 export function initializeCaret()
 {
     caret.className = "";
-    caret_ghost.className = "";
+    caret_ghost.className = ""; 
 }

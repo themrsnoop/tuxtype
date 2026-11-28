@@ -247,7 +247,7 @@ button
     left: 0;
     top: 0;
     transform: translate(0, 0.5ch);
-
+    visibility: hidden;
     transition: top 0.074s ease-out, left 0.076s ease-out;
 }
 
